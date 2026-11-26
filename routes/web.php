@@ -231,53 +231,72 @@ Route::group(['namespace' => 'App\Http\Controllers'], function () {
 
     });
 
-        // ----------------------- IncubationDashboardController  --------------------------//
-        Route::controller(IncubationDashboardController::class)->group(function () {
-            Route::post('form/editCompanyProfile', 'IncubationDashboardController@update_CompanyProfile')->middleware('auth')->name('form/editCompanyProfile');
-            Route::post('viewForEditCompanyProfile', 'IncubationDashboardController@viewForEditCompanyProfile')->middleware('auth')->name('viewForEditCompanyProfile');
-            Route::post('viewForCompanyDetails', 'IncubationDashboardController@viewForCompanyDetails')->middleware('auth')->name('viewForCompanyDetails');
-            Route::post('form/updateLogo', 'IncubationDashboardController@update_CompanyLogo')->middleware('auth')->name('form/updateLogo');
-            Route::post('form/editFounderProfile', 'IncubationDashboardController@update_founderProfile')->middleware('auth')->name('form/editFounderProfile');
-            Route::post('get-cofounders', 'IncubationDashboardController@getCofoundersByStartupId')->middleware('auth')->name('get-cofounders');
-            Route::post('form/addAward', 'IncubationDashboardController@add_award')->middleware('auth')->name('form/addAward');
-            Route::post('form/addPatent', 'IncubationDashboardController@add_patent')->middleware('auth')->name('form/addPatent');
-            Route::post('form/addCopyright', 'IncubationDashboardController@add_copyright')->middleware('auth')->name('form/addCopyright');
-            Route::post('form/addFunding', 'IncubationDashboardController@add_fund')->middleware('auth')->name('form/addFunding');
-            Route::post('form/editFunding', 'IncubationDashboardController@edit_fund')->middleware('auth')->name('form/editFunding');
+        // ----------------------- Incubation Sub-Controllers  --------------------------//
+        // Phase A: Dashboard Reads (migrated to Incubation\DashboardReadController)
+        Route::controller(\App\Http\Controllers\Incubation\DashboardReadController::class)->group(function () {
+            Route::post('viewForEditCompanyProfile', 'viewForEditCompanyProfile')->middleware('auth')->name('viewForEditCompanyProfile');
+            Route::post('viewForCompanyDetails', 'viewForCompanyDetails')->middleware('auth')->name('viewForCompanyDetails');
+            Route::post('get-cofounders', 'getCofoundersByStartupId')->middleware('auth')->name('get-cofounders');
+        });
 
-            Route::post('form/addRevenue', 'IncubationDashboardController@add_revenue')->middleware('auth')->name('form/addRevenue');
-            Route::post('form/AddEquity', 'IncubationDashboardController@add_equity')->middleware('auth')->name('form/AddEquity');
+        // Phase B: Achievements (migrated to Incubation\AchievementController)
+        Route::controller(\App\Http\Controllers\Incubation\AchievementController::class)->group(function () {
+            Route::post('form/addAward', 'add_award')->middleware('auth')->name('form/addAward');
+            Route::post('form/addPatent', 'add_patent')->middleware('auth')->name('form/addPatent');
+            Route::post('form/addCopyright', 'add_copyright')->middleware('auth')->name('form/addCopyright');
+            Route::post('/get-patent-details', 'getPatentDetails')->middleware('auth')->name('getPatentDetails');
+            Route::post('/get-copyright-details', 'getCopyrightDetails')->middleware('auth')->name('getCopyrightDetails');
+            Route::post('/get-award-details', 'getAwardDetails')->middleware('auth')->name('getAwardDetails');
+            Route::post('/update-patent-details', 'update_patent_details')->middleware('auth')->name('/update-patent-details');
+            Route::post('/update-award-details', 'update_award')->middleware('auth')->name('update.award.details');
+            Route::post('/update-copyright-details', 'update_copyright')->middleware('auth')->name('update.copyright.details');
+        });
 
-            Route::post('form/uploadStartupDocuments/{id}', 'IncubationDashboardController@upload_startupDocuments')->middleware('auth')->name('form/uploadStartupDocuments');
-            Route::post('form/uploadBalancesheet/{id}', 'IncubationDashboardController@upload_balancesheet')->middleware('auth')->name('form/uploadBalancesheet');
-            Route::get('/fetch-pdf/{filename}', 'IncubationDashboardController@fetchPdf')->middleware('auth');
-            Route::get('/fetch-grantdoc/{filename}', 'IncubationDashboardController@fetchPdf_grantdocs')->middleware('auth');
-            
-            Route::post('/get-patent-details', 'IncubationDashboardController@getPatentDetails')->middleware('auth')->name('getPatentDetails');
-            Route::post('/get-copyright-details', 'IncubationDashboardController@getCopyrightDetails')->middleware('auth')->name('getCopyrightDetails');
-            Route::post('/get-award-details', 'IncubationDashboardController@getAwardDetails')->middleware('auth')->name('getAwardDetails');
-            Route::get('storage/uploads/incubationApplication/incubation_documents/{filename}', 'IncubationDashboardController@showImage')->middleware('auth');
-            Route::get('view/legal-document/{filename}', 'IncubationDashboardController@viewLegalDocument')->middleware('auth')->name('viewlegal.file');
-            Route::post('/submit-agreements', 'IncubationDashboardController@store_startupAgreement')->middleware('auth')->name('/submit-agreements');
-            Route::post('/edit-agreements', 'IncubationDashboardController@edit_startupAgreement')->middleware('auth')->name('/edit-agreements');
+        // Phase C: Documents (migrated to Incubation\StartupDocumentController)
+        Route::controller(\App\Http\Controllers\Incubation\StartupDocumentController::class)->group(function () {
+            Route::post('form/uploadStartupDocuments/{id}', 'upload_startupDocuments')->middleware('auth')->name('form/uploadStartupDocuments');
+            Route::post('form/uploadBalancesheet/{id}', 'uploadBalanceSheet')->middleware('auth')->name('form/uploadBalancesheet');
+            Route::get('/fetch-pdf/{filename}', 'fetchPdf')->middleware('auth');
+            Route::get('/fetch-grantdoc/{filename}', 'fetchPdf_grantdocs')->middleware('auth');
+            Route::get('storage/uploads/incubationApplication/incubation_documents/{filename}', 'showImage')->middleware('auth');
+            Route::get('view/legal-document/{filename}', 'viewLegalDocument')->middleware('auth')->name('viewlegal.file');
+            Route::get('/download-user-manual', 'downloadUserManual')->middleware('auth')->name('download.user.manual');
+        });
 
-            Route::get('/get-agreements/{startupId}', 'IncubationDashboardController@getStartupAgreements')->middleware('auth');
-            Route::post('/update-patent-details', 'IncubationDashboardController@update_patent_details')->middleware('auth')->name('/update-patent-details');
-            Route::post('/update-award-details', 'IncubationDashboardController@update_award')->middleware('auth')->name('update.award.details');
-            Route::post('/update-copyright-details','IncubationDashboardController@update_copyright')->middleware('auth')->name('update.award.details');
-            Route::post('/form/UpdateEquity', 'IncubationDashboardController@update_equity')->middleware('auth')->name('form/UpdateEquity');
-            Route::get('view_grant/document/{filename}', 'IncubationDashboardController@viewgrant_Document')->middleware('auth')->name('view_grant.file');
-            Route::post('/document/satisfied', 'IncubationDashboardController@satisfiedAction')->middleware('auth')->name('/document/satisfied');
-            Route::get('view/document/{filename}', 'IncubationController@viewDocument')->middleware('auth')->name('view.file');
+        // Phase D: Financials (migrated to Incubation\FinancialController)
+        Route::controller(\App\Http\Controllers\Incubation\FinancialController::class)->group(function () {
+            Route::post('form/addFunding', 'add_fund')->middleware('auth')->name('form/addFunding');
+            Route::post('form/editFunding', 'edit_fund')->middleware('auth')->name('form/editFunding');
+            Route::post('form/addRevenue', 'add_revenue')->middleware('auth')->name('form/addRevenue');
+            Route::post('form/AddEquity', 'add_equity')->middleware('auth')->name('form/AddEquity');
+            Route::post('/form/UpdateEquity', 'update_equity')->middleware('auth')->name('form/UpdateEquity');
+        });
 
-            Route::get('/download-user-manual', 'IncubationDashboardController@downloadUserManual')->middleware('auth')
-            ->name('download.user.manual'); // Corrected the name
+        // Phase E: Founder + Company Profile
+        Route::controller(\App\Http\Controllers\Incubation\FounderController::class)->group(function () {
+            Route::post('form/editFounderProfile', 'update_founderProfile')->middleware('auth')->name('form/editFounderProfile');
+        });
 
-            Route::post('/grant-agreement/upload','IncubationDashboardController@upload_grantAgreement')->name('/grant-agreement/upload');
+        Route::controller(\App\Http\Controllers\Incubation\CompanyProfileController::class)->group(function () {
+            Route::post('form/editCompanyProfile', 'update_CompanyProfile')->middleware('auth')->name('form/editCompanyProfile');
+            Route::post('form/updateLogo', 'update_CompanyLogo')->middleware('auth')->name('form/updateLogo');
+        });
+
+        // Phase F: Agreements (migrated to Incubation\AgreementController)
+        Route::controller(\App\Http\Controllers\Incubation\AgreementController::class)->group(function () {
+            Route::post('/submit-agreements', 'store_startupAgreement')->middleware('auth')->name('/submit-agreements');
+            Route::post('/edit-agreements', 'edit_startupAgreement')->middleware('auth')->name('/edit-agreements');
+            Route::get('/get-agreements/{startupId}', 'getStartupAgreements')->middleware('auth');
+            Route::get('view_grant/document/{filename}', 'viewgrant_Document')->middleware('auth')->name('view_grant.file');
+            Route::post('/document/satisfied', 'satisfiedAction')->middleware('auth')->name('/document/satisfied');
+            Route::post('/grant-agreement/upload', 'upload_grantAgreement')->middleware('auth')->name('/grant-agreement/upload');
+        });
+
+        // Keep unrelated route that was inside the old group
+        Route::get('view/document/{filename}', 'IncubationController@viewDocument')->middleware('auth')->name('view.file');
 
         
 
-});
 });
 
 use App\Http\Controllers\ProgramStartupsController;

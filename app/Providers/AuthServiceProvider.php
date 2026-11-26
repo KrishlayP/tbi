@@ -2,8 +2,10 @@
 
 namespace App\Providers;
 
+use App\Models\Incubation;
 use App\Models\IncubationProcess;
 use App\Models\User;
+use App\Policies\IncubationPolicy;
 use App\Policies\IncubationProcessPolicy;
 use DB;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
@@ -27,6 +29,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
+        Incubation::class => IncubationPolicy::class,
         IncubationProcess::class => IncubationProcessPolicy::class,
     ];
 
