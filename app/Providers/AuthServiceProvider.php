@@ -2,11 +2,13 @@
 
 namespace App\Providers;
 
+use App\Models\IncubationProcess;
+use App\Models\User;
+use App\Policies\IncubationProcessPolicy;
+use DB;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
-use App\Models\User;
 use Log;
-use DB;
 
 /**
  * AuthServiceProvider Class
@@ -17,7 +19,6 @@ use DB;
  * @author Rahul Tiwari
  * @copyright (c) 2023
  */
-
 class AuthServiceProvider extends ServiceProvider
 {
     /**
@@ -26,7 +27,7 @@ class AuthServiceProvider extends ServiceProvider
      * @var array<class-string, class-string>
      */
     protected $policies = [
-        // 'App\Models\Model' => 'App\Policies\ModelPolicy',
+        IncubationProcess::class => IncubationProcessPolicy::class,
     ];
 
     /**
@@ -49,8 +50,7 @@ class AuthServiceProvider extends ServiceProvider
             // Logging gate result
             if ($accessGranted) {
                 Log::info('User has admin access.', ['user_id' => $user->user_id]);
-            }
-            else {
+            } else {
                 Log::info('User does not have admin access.', ['user_id' => $user->user_id]);
             }
 
@@ -58,7 +58,6 @@ class AuthServiceProvider extends ServiceProvider
         });
 
         // ------------------------------------------ Admin Gate Ends ------------------------------------------ //
-
 
         // ------------------------------------------ PIC Gate Starts ------------------------------------------ //
 
@@ -71,31 +70,24 @@ class AuthServiceProvider extends ServiceProvider
             // Logging gate result
             if ($accessGranted) {
                 Log::info('User has pic access.', ['user_id' => $user->user_id]);
-            }
-            else {
+            } else {
                 Log::info('User does not have pic access.', ['user_id' => $user->user_id]);
             }
 
             return $accessGranted;
         });
 
-
         // ------------------------------------------ Approver Gate Starts ------------------------------------------ //
-
-
 
         // ------------------------------------------ Approver Ends ------------------------------------------ //
 
         // ------------------------------------------ Incubation Gate Starts ------------------------------------------ //
 
-       
         // ------------------------------------------ Approver Ends ------------------------------------------ //
 
-      
         // ------------------------------------------ Leave Management System Gate Starts ------------------------------------------ //
 
-
-         Gate::define('internal-access', function ($user) {
+        Gate::define('internal-access', function ($user) {
             Log::info('Checking admin or incubation access for user.', ['user_id' => $user->user_id]);
 
             // Optimized: use role_name column directly (no DB query needed)
@@ -112,5 +104,4 @@ class AuthServiceProvider extends ServiceProvider
         });
 
     }
-
 }

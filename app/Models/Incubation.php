@@ -22,6 +22,7 @@ class Incubation extends Model
         'portfolio_manager',
         'vertical_id',
         'vertical_head_id',
+        'domain',
         'status',
         'apply_date',
         'already_incubated',
@@ -70,7 +71,7 @@ class Incubation extends Model
         'iitk_alumni_name',
         'women_promoter_name',
         'date_created',
-        'date_updated'
+        'date_updated',
     ];
 
     // Specify the date attributes if needed
@@ -78,7 +79,7 @@ class Incubation extends Model
         'apply_date',
         'date_of_incorporate',
         'date_created',
-        'date_updated'
+        'date_updated',
     ];
 
     public function process()
@@ -87,9 +88,22 @@ class Incubation extends Model
     }
 
     public function cofounderDetails()
-{
-    return $this->hasOne(IncubationCofounderDetail::class, 'startup_id');
-}
+    {
+        return $this->hasOne(IncubationCofounderDetail::class, 'startup_id');
+    }
 
+    public function cofounders()
+    {
+        return $this->hasMany(IncubationCofounderDetail::class, 'startup_id');
+    }
 
+    public function scopeWithReference($query, string $reference)
+    {
+        return $query->where('incubation_ref_no', $reference);
+    }
+
+    public function scopeNotRejected($query)
+    {
+        return $query->where('status', '!=', 'Rejected');
+    }
 }

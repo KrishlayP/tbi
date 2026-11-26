@@ -2,6 +2,8 @@
 
 return [
 
+    'operations_bcc' => env('MAIL_OPERATIONS_BCC', 'it-dev@iitkfirst.com'),
+
     /*
     |--------------------------------------------------------------------------
     | Default Mailer

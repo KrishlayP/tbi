@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -9,6 +10,7 @@ class IncubationProcess extends Model
     use HasFactory;
 
     protected $table = 'incubation_process';
+
     public $timestamps = true;
 
     protected $fillable = [
@@ -48,15 +50,25 @@ class IncubationProcess extends Model
         'final_l3_id',
     ];
 
-
     protected $dates = [
         'created_at',
         'updated_at',
     ];
 
     public function startup()
-{
-    return $this->belongsTo(Incubation::class, 'startup_id');
-}
+    {
+        return $this->belongsTo(Incubation::class, 'startup_id');
+    }
 
+    public function scopeForStartup($query, int $startupId)
+    {
+        return $query->where('startup_id', $startupId);
+    }
+
+    public function scopeAwaitingFinalDecision($query)
+    {
+        return $query->where(function ($query) {
+            $query->whereNull('l3_action')->orWhere('l3_action', 0);
+        });
+    }
 }

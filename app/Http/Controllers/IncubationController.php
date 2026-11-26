@@ -2,6 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Incubation\ApproveApplication;
+use App\Actions\Incubation\RejectApplication;
+use App\Http\Requests\Incubation\ApproveApplicationRequest;
+use App\Http\Requests\Incubation\RejectApplicationRequest;
+use App\Services\Incubation\ApplicationDecisionNotifier;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Brian2694\Toastr\Facades\Toastr;
@@ -1949,7 +1954,11 @@ Team SIIC
     }
     /******************************************L3 Approval function****************************************/
 
-    public function approve(Request $request)
+    public function approve(
+        ApproveApplicationRequest $request,
+        ApproveApplication $approveApplication,
+        ApplicationDecisionNotifier $notifier
+    )
     {
 
         try {
@@ -1961,9 +1970,6 @@ Team SIIC
                 ->get();
 
             $company = $incubationDetails[0]->startup_name;
-            DB::beginTransaction();
-            // dd($request->application_id);
-
             $verticalName = DB::table('incubation_process')
                 ->where('id', $request->application_id)
                 ->first();
@@ -1974,6 +1980,9 @@ Team SIIC
             $applicantDetails = DB::table('users')
                 ->where('email', $applicant->email)
                 ->first();
+            $verticalHeadEmail = null;
+            $picEmail = null;
+
             if (Gate::forUser($request->user())->allows('vertical-head-by-department', $verticalName->department)) {
                 // If access is granted, retrieve information from session
                 $verticalHeadEmail = session('vertical_head_email');
@@ -1988,6 +1997,7 @@ Team SIIC
                 $picUserId = Session::get('pic_user_id');
             }
             // dd($applicantDetails->user_id);
+            $incubationManagerEmail = null;
             $incubationManager = User::whereHas('roles', function ($query) {
                 $query->where('name', 'Incubation Manager');
             })->first();
@@ -1997,18 +2007,11 @@ Team SIIC
 
                 $incubationManagerEmail = $incubationManager->email;
             }
-            $update = [
-                'application_status' => 1,
-                'l3_id' => $picEmail, // Ensure $picEmail is the correct value you want to update with
-                'l3_action' => 1,
-            ];
-
-            $affectedRows = DB::table('incubation_process')
-                ->where('id', $request->application_id)
-                ->update($update);
-
-            DB::commit();
-            $this->logIncubationManagerSuccess('approve', (int) $incubationDetails[0]->startup_id);
+            $approvedProcess = $approveApplication->execute(
+                $request->integer('application_id'),
+                $picEmail
+            );
+            $this->logIncubationManagerSuccess('approve', (int) $approvedProcess->startup_id);
             // dd($request->application_id);
             $mailData = [
                 'sender_id' => Auth::user()->user_id,
@@ -2022,39 +2025,16 @@ Team SIIC
                 'email_body' => "Dear $applicantDetails->name,<br><br>Your application has been accepted successfully.<br>Please register yourself with $applicantDetails->email email-id if not registered and upload the needed documents required for further processing.<br><br>Kind Regards,<br>Team SIIC",
                 'email_send_status' => "0",
             ];
-            $sent_mail = DB::table('mail_data')->insert($mailData);
-
-            $token = Str::random(60);
-            Mail::send('auth.mail', ['token' => $token], function ($message) use ($mailData, $request, $company) {
-                $toAddress = (string) $mailData['email_to'];
-
-                $message->to($toAddress);
-                $message->bcc('it-dev@iitkfirst.com');
-                $message->subject($mailData['email_subject']);
-
-                $textPart = new TextPart("
-            Dear {$mailData['name_to']},
-    
-            We trust this message finds you well.
-    
-            We are pleased to inform you that your application with Incubation Application Reference No. $request->ref_no for $company has been successfully accepted. 
-    
-            kindly upload the necessary documents required for further processing by clicking on the following link: https://incubate.siicincubator.com/
-    
-            For any queries or assistance during the registration process, please do not hesitate to contact us. Your cooperation in this matter is highly appreciated.
-    
-            Warm Regards,
-            Team SIIC
-            ");
-                $message->setBody($textPart);
-            });
-
-            DB::commit();
+            $notifier->queue(
+                $mailData,
+                'approved',
+                $request->string('ref_no')->toString(),
+                $company
+            );
 
             session()->flash('success_message', 'Application Approved successfully for document upload.');
             return redirect()->back();
         } catch (\Exception $e) {
-            DB::rollback();
             Log::error("Database Query Exception: " . $e->getMessage());
             return redirect()->back();
         }
@@ -2064,7 +2044,11 @@ Team SIIC
 
     /////////////////////////////////////////////End Approval //////////////////////////////////////////////////////////////////////////
 
-    public function reject(Request $request)
+    public function reject(
+        RejectApplicationRequest $request,
+        RejectApplication $rejectApplication,
+        ApplicationDecisionNotifier $notifier
+    )
     {
 
         try {
@@ -2085,15 +2069,8 @@ Team SIIC
                 ->where('id', $request->application_id)
                 ->first();
 
-            $department = $verticalData->department;
-
-            // Determine the last department value if multiple are present
-            if (strpos($department, ',') !== false) {
-                $departmentValues = explode(',', $department);
-                $lastDepartment = end($departmentValues);
-            } else {
-                $lastDepartment = $department;
-            }
+            $verticalHeadEmail = null;
+            $picUserId = null;
             // dd($applicantDetails->name);
             if (Gate::forUser($request->user())->allows('vertical-head-by-department', $verticalName->department)) {
                 // If access is granted, retrieve information from session
@@ -2113,32 +2090,11 @@ Team SIIC
                 $portfolioEmail = Session::get('portfolio_vertical_head_email');
             }
 
-            $updateData = [
-                'application_status' => 2,
-                'l3_id' => $picUserId,
-                'l3_action' => 2,
-                'reason_for_rejection' => $request->reason
-            ];
-
-            DB::beginTransaction();
-
-            DB::table('incubation_process')
-                ->where('id', $request->application_id)
-                ->update($updateData);
-            $process =  DB::table('incubation_process')
-                ->where('id', $request->application_id)
-                ->first();
-            $updateForm = [
-                'status' => 'Rejected', // Ensure vertical is also updated
-                'domain' => $lastDepartment,
-            ];
-
-            $FounderEmail_id = getFoundersEmailByStartupId($request->application_id);
-            User::whereIn('email', $FounderEmail_id)->update(['status' => 'Inactive']);
-
-
-            DB::table('incubation_form')->where('id', $process->startup_id)->update($updateForm);
-            DB::commit();
+            $process = $rejectApplication->execute(
+                $request->integer('application_id'),
+                $picUserId,
+                $request->string('reason')->toString()
+            );
 
             $this->logIncubationManagerSuccess('reject', (int) $process->startup_id);
 
@@ -2159,42 +2115,16 @@ Team SIIC
                 'email_send_status' => "0",
             ];
 
-            // Insert mail data
-            DB::table('mail_data')->insert($mailData);
-
-            // Send email
-            $token = Str::random(60);
-            Mail::send('auth.mail', ['token' => $token], function ($message) use ($mailData, $request) {
-                $toAddress = (string) $mailData['email_to'];
-                $message->to($toAddress);
-                $message->bcc('it-dev@iitkfirst.com', $mailData['email_cc2']);
-                $message->subject($mailData['email_subject']);
-                //  $message->cc($mailData['email_cc2']);
-
-                // Create a plain text part for the email body
-                $textPart = new TextPart("
-    Dear Startup
-    
-    We thank you for taking the time to apply for the Incubation Program at SIIC, IIT Kanpur.
-    The evaluation committee has appreciated your effort. 
-    However, it recommended that your company in its form did not match the SIIC expectations.
-    
-    While we understand that this probably is not the news you were hoping for, please do not be discouraged.
-    
-    We wish you the very best in all your future endeavors.
-    
-    
-    Kind Regards,
-    Team SIIC
-    ");
-                $message->setBody($textPart);
-            });
+            $notifier->queue(
+                $mailData,
+                'rejected',
+                $request->string('ref_no')->toString()
+            );
 
             ////Alert::success('Application Rejected', 'Success')->persistent(true);
             session()->flash('success_message', 'Application Rejected.');
             return redirect()->back();
         } catch (\Exception $e) {
-            DB::rollback();
             Log::error("Database Query Exception: " . $e->getMessage());
             return redirect()->back();
         }
