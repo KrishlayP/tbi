@@ -1,0 +1,584 @@
+.incubation-details-page {
+    padding: clamp(.9rem, 1.35vw, 1.35rem) !important;
+    color: #172033;
+    font-family: "CircularStd", "Segoe UI", Arial, sans-serif;
+}
+
+.startup-detail-hero {
+    margin: calc(clamp(.9rem, 1.35vw, 1.35rem) * -1) calc(clamp(.9rem, 1.35vw, 1.35rem) * -1) 1.1rem;
+    padding: clamp(1.1rem, 1.7vw, 1.65rem) clamp(1rem, 1.5vw, 1.5rem);
+    border-bottom: 1px solid #f1ddd1;
+    background: linear-gradient(115deg, #fff 52%, #fff2e9 100%);
+}
+.startup-detail-hero > img {
+    width: 4.25rem !important;
+    height: 4.25rem !important;
+    flex: 0 0 4.25rem;
+    padding: .25rem;
+    border: 1px solid #ffd0b5;
+    border-radius: .9rem !important;
+    background: #fff;
+    object-fit: contain !important;
+    box-shadow: 0 7px 18px rgba(80, 45, 29, .09);
+}
+.startup-detail-heading { min-width: 0; }
+.startup-detail-heading h2 {
+    margin: 0 0 .25rem !important;
+    overflow: hidden;
+    color: #172033;
+    font-size: clamp(1.35rem, 2.2vw, 2rem);
+    font-weight: 800;
+    line-height: 1.15;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.startup-detail-heading strong > div {
+    color: #c65217 !important;
+    font-size: .84rem;
+    letter-spacing: .02em;
+}
+.startup-detail-back button {
+    min-height: 2.5rem;
+    padding: .5rem 1rem !important;
+    border: 1px solid #ef7131 !important;
+    border-radius: .65rem !important;
+    background: #fff !important;
+    color: #c74d10 !important;
+    font-size: .82rem;
+    font-weight: 800;
+    box-shadow: 0 5px 13px rgba(198, 98, 39, .12);
+}
+
+.startup-summary-card {
+    padding: clamp(1rem, 1.5vw, 1.45rem) !important;
+    border: 1px solid rgba(255, 111, 36, .4) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 0 0 3px rgba(255, 111, 36, .05), 0 12px 30px rgba(68, 42, 27, .09) !important;
+}
+.startup-summary-card .row { row-gap: .65rem; }
+.startup-summary-card ul { margin: 0; }
+.startup-summary-card li {
+    display: flex;
+    gap: .35rem;
+    margin-bottom: .5rem;
+    color: #475467;
+    font-size: .84rem;
+    line-height: 1.45;
+}
+.startup-summary-card li strong { color: #172033; font-weight: 800; }
+.startup-summary-card .progress-section { margin: .8rem 0 0 !important; }
+.incubation-details-page .progress {
+    height: .85rem !important;
+    overflow: hidden;
+    border-radius: 999px !important;
+    background: #f2e9e3;
+}
+.incubation-details-page .progress-bar {
+    background: linear-gradient(90deg, #c95a20, #ff8c50) !important;
+    color: #fff;
+    font-size: .66rem;
+}
+
+.startup-detail-tabs {
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    gap: .45rem;
+    margin: 1.2rem 0 .8rem;
+    padding: .4rem;
+    overflow-x: auto !important;
+    border: 1px solid #eee1d9;
+    border-radius: .85rem;
+    background: #fff;
+    box-shadow: 0 7px 20px rgba(44, 32, 25, .06);
+}
+.startup-detail-tabs .step-link {
+    display: block !important;
+    width: auto !important;
+    min-width: max-content;
+    height: auto !important;
+    margin: 0 !important;
+    padding: .6rem .85rem;
+    color: #5e6675;
+    line-height: 1.2 !important;
+    border-radius: .55rem;
+    transition: background .2s ease, color .2s ease !important;
+}
+.startup-detail-tabs .step-link:first-child,
+.startup-detail-tabs .step-link:hover {
+    color: #fff;
+    background: linear-gradient(135deg, #c66227, #fa925b);
+}
+.startup-detail-tabs .step-link a { color: inherit !important; font-size: .8rem; font-weight: 700; }
+.startup-detail-tabs .upper-triangle,
+.startup-detail-tabs .lower-triangle { display: none !important; }
+
+.incubation-details-page .company-profile-card,
+.incubation-details-page .profile-box,
+.incubation-details-page .card:not(.startup-summary-card) {
+    border: 1px solid #eadfd8 !important;
+    border-radius: .9rem !important;
+    background: #fff !important;
+    box-shadow: 0 9px 25px rgba(42, 31, 24, .07) !important;
+}
+.incubation-details-page .company-profile-card { padding: clamp(1rem, 1.5vw, 1.45rem) !important; }
+.incubation-details-page .section-title {
+    color: #c84e11 !important;
+    font-size: 1rem;
+    font-weight: 800;
+}
+.incubation-details-page .info-title { color: #344054; font-size: .76rem; font-weight: 800; }
+.incubation-details-page .info-content { color: #667085 !important; font-size: .82rem; line-height: 1.45; }
+.incubation-details-page .action-button { color: #d55412 !important; font-weight: 700; }
+
+@media (max-width: 767px) {
+    .startup-detail-hero { align-items: flex-start !important; flex-wrap: wrap; }
+    .startup-detail-heading { flex: 1; }
+    .startup-detail-heading h2 { white-space: normal; }
+    .startup-detail-back { width: 100%; margin-left: 0 !important; }
+    .startup-detail-back button { width: 100%; }
+    .startup-summary-card li { display: block; }
+}
+
+/* Compact timeline treatment */
+.application-timeline-drawer {
+    background: #f4f7fb;
+    padding: 0 8px 24px;
+    width: 575px;
+}
+
+.application-timeline-header {
+    border-radius: 16px 0 0 0;
+    margin: 0 -8px;
+    padding: 15px 20px 13px;
+}
+
+.application-timeline-kicker {
+    font-size: 12px;
+    margin-bottom: 2px;
+}
+
+.application-timeline-title-line {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.application-timeline-title-line h3 { font-size: 22px; }
+.application-timeline-title-line p { color: #526887; font-size: 14px; }
+
+.application-timeline-close {
+    background: #fff;
+    border-color: #ffb17e;
+    color: #ff6818;
+    height: 36px;
+    width: 36px;
+}
+
+.application-timeline-summary {
+    align-items: stretch;
+    background: #ff6818;
+    border-radius: 15px;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 132px;
+    margin: 18px 18px;
+    padding: 12px 16px;
+}
+
+.application-timeline-current {
+    align-self: center;
+    min-width: 0;
+}
+
+.application-timeline-current strong {
+    font-size: 14px;
+    margin: 0 0 5px;
+}
+
+.application-timeline-current strong span { opacity: .9; }
+.application-timeline-current small { font-size: 14px; }
+.application-timeline-current small i { font-size: 16px; margin-right: 4px; }
+
+.application-timeline-progress-card {
+    background: rgba(255,255,255,.18);
+    border: 1px solid rgba(255,255,255,.38);
+    border-radius: 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 7px 10px;
+    text-align: center;
+}
+
+.application-timeline-progress-card > strong { font-size: 16px; }
+.application-timeline-progress-card > strong span { font-size: 13px; font-weight: 600; }
+.application-timeline-progress-card > small { font-size: 12px; margin-top: 4px; }
+.application-timeline-progress-track {
+    background: rgba(111, 53, 22, .28);
+    border-radius: 999px;
+    height: 7px;
+    margin: 5px 0 1px;
+    overflow: hidden;
+}
+.application-timeline-progress-track span { background: #fff; border-radius: inherit; display: block; height: 100%; min-width: 8px; }
+
+.application-timeline-list { padding: 0 18px; }
+.application-timeline-step { gap: 10px; grid-template-columns: 31px 1fr; }
+.application-timeline-step:not(:last-child)::before {
+    height: calc(100% - 31px);
+    left: 15px;
+    top: 34px;
+}
+
+.application-timeline-marker {
+    border-radius: 9px;
+    font-size: 13px;
+    height: 31px;
+    width: 31px;
+}
+.application-timeline-marker i { font-size: 18px; }
+
+.application-timeline-step-body {
+    border-radius: 11px;
+    margin-bottom: 9px;
+    padding: 10px 14px;
+}
+.application-timeline-step-title h4 { font-size: 16px; }
+.application-timeline-step-title span { font-size: 11px; padding: 4px 10px; }
+.application-timeline-step-body > p { font-size: 14px; margin: 6px 0 8px; }
+.application-timeline-meta {
+    border-top: 1px solid #edf0f4;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding-top: 8px;
+}
+.application-timeline-meta span { font-size: 13px; }
+
+.application-timeline-step.is-pending .application-timeline-step-body { padding-bottom: 9px; padding-top: 9px; }
+.application-timeline-step.is-pending .application-timeline-step-body > p,
+.application-timeline-step.is-pending .application-timeline-meta { display: none; }
+
+@media (max-width: 767px) {
+    .application-timeline-drawer { padding-left: 6px; padding-right: 6px; }
+    .application-timeline-header { margin-left: -6px; margin-right: -6px; padding-left: 16px; padding-right: 16px; }
+    .application-timeline-summary { grid-template-columns: 1fr; margin-left: 10px; margin-right: 10px; }
+    .application-timeline-list { padding-left: 10px; padding-right: 10px; }
+    .application-timeline-progress-card { align-items: center; display: grid; gap: 5px 9px; grid-template-columns: auto 1fr auto; }
+    .application-timeline-progress-track { margin: 0; width: 100%; }
+}
+/* Application timeline drawer */
+.startup-detail-actions {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.application-timeline-trigger,
+.startup-detail-actions .startup-detail-back {
+    align-items: center;
+    border-radius: 12px;
+    display: inline-flex;
+    font-size: 14px;
+    font-weight: 700;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 15px;
+}
+
+.application-timeline-trigger {
+    background: #fff7f1;
+    border: 1px solid #ff8a50;
+    color: #c84f18;
+    cursor: pointer;
+    gap: 8px;
+}
+
+.application-timeline-trigger:hover,
+.application-timeline-trigger:focus-visible {
+    background: #fff0e5;
+    box-shadow: 0 8px 22px rgba(232, 102, 43, .16);
+    outline: none;
+}
+
+.application-timeline-trigger i { font-size: 20px; }
+
+.application-timeline-trigger-count {
+    background: #ed6a2c;
+    border-radius: 999px;
+    color: #fff;
+    font-size: 12px;
+    padding: 3px 8px;
+}
+
+.startup-detail-actions .startup-detail-back {
+    background: #14213d;
+    border: 1px solid #14213d;
+    color: #fff;
+    text-decoration: none;
+}
+
+.application-timeline-backdrop {
+    background: rgba(15, 23, 42, .48);
+    inset: 0;
+    opacity: 0;
+    position: fixed;
+    transition: opacity .22s ease;
+    z-index: 1090;
+}
+
+.application-timeline-backdrop.is-visible { opacity: 1; }
+.application-timeline-open { overflow: hidden; }
+
+.application-timeline-drawer {
+    background: #f8fafc;
+    box-shadow: -18px 0 48px rgba(15, 23, 42, .18);
+    height: 100vh;
+    max-width: 92vw;
+    overflow-y: auto;
+    padding: 0 26px 32px;
+    position: fixed;
+    right: 0;
+    top: 0;
+    transform: translateX(105%);
+    transition: transform .28s ease;
+    width: 520px;
+    z-index: 1100;
+}
+
+.application-timeline-drawer.is-open { transform: translateX(0); }
+
+.application-timeline-header {
+    align-items: flex-start;
+    background: #fff;
+    border-bottom: 1px solid #e7eaf0;
+    display: flex;
+    justify-content: space-between;
+    margin: 0 -26px;
+    padding: 24px 26px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.application-timeline-kicker {
+    color: #df5f25;
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.application-timeline-header h3 {
+    color: #12213f;
+    font-size: 24px;
+    margin: 0 0 4px;
+}
+
+.application-timeline-header p { color: #68758b; margin: 0; }
+
+.application-timeline-close {
+    align-items: center;
+    background: #fff7f1;
+    border: 1px solid #ffd0b8;
+    border-radius: 50%;
+    color: #d65b22;
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 22px;
+    height: 40px;
+    justify-content: center;
+    width: 40px;
+}
+
+.application-timeline-summary {
+    background: linear-gradient(135deg, #ed6a2c, #ff8c50);
+    border-radius: 18px;
+    box-shadow: 0 12px 28px rgba(225, 93, 33, .2);
+    color: #fff;
+    margin: 24px 0;
+    padding: 22px;
+}
+
+.application-timeline-current span,
+.application-timeline-current small { display: block; opacity: .86; }
+.application-timeline-current strong { display: block; font-size: 22px; margin: 4px 0; }
+.application-timeline-current small { font-size: 13px; }
+
+.application-timeline-metrics {
+    border-top: 1px solid rgba(255,255,255,.28);
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 18px;
+    padding-top: 16px;
+}
+
+.application-timeline-metrics div { display: flex; flex-direction: column; }
+.application-timeline-metrics strong { font-size: 20px; }
+.application-timeline-metrics span { font-size: 12px; opacity: .86; }
+
+.application-timeline-list { padding-left: 4px; }
+.application-timeline-step { display: grid; gap: 15px; grid-template-columns: 48px 1fr; position: relative; }
+.application-timeline-step:not(:last-child)::before {
+    background: #dbe1e9;
+    content: '';
+    height: calc(100% - 42px);
+    left: 23px;
+    position: absolute;
+    top: 50px;
+    width: 2px;
+}
+.application-timeline-step.is-complete:not(:last-child)::before { background: #49ad8b; }
+
+.application-timeline-marker {
+    align-items: center;
+    background: #fff;
+    border: 2px solid #cfd6e1;
+    border-radius: 14px 14px 14px 4px;
+    color: #7b8799;
+    display: flex;
+    font-size: 13px;
+    font-weight: 800;
+    height: 46px;
+    justify-content: center;
+    position: relative;
+    width: 46px;
+    z-index: 1;
+}
+.is-complete .application-timeline-marker { background: #49ad8b; border-color: #49ad8b; color: #fff; }
+.is-current .application-timeline-marker { background: #ed6a2c; border-color: #ed6a2c; box-shadow: 0 7px 18px rgba(237,106,44,.24); color: #fff; }
+.application-timeline-marker i { font-size: 22px; }
+
+.application-timeline-step-body {
+    background: #fff;
+    border: 1px solid #e4e8ef;
+    border-radius: 14px;
+    margin-bottom: 14px;
+    padding: 15px 16px;
+}
+.is-current .application-timeline-step-body { border-color: #ffab80; box-shadow: 0 8px 22px rgba(237,106,44,.1); }
+.application-timeline-step-title { align-items: center; display: flex; gap: 10px; justify-content: space-between; }
+.application-timeline-step-title h4 { color: #14213d; font-size: 16px; margin: 0; }
+.application-timeline-step-title span { background: #edf1f5; border-radius: 999px; color: #68758b; font-size: 11px; font-weight: 800; padding: 4px 8px; text-transform: uppercase; }
+.is-complete .application-timeline-step-title span { background: #e6f6f0; color: #238161; }
+.is-current .application-timeline-step-title span { background: #fff0e7; color: #c74c14; }
+.application-timeline-step-body > p { color: #667389; font-size: 14px; line-height: 1.45; margin: 8px 0 10px; }
+.application-timeline-meta { display: flex; flex-direction: column; gap: 5px; }
+.application-timeline-meta span { color: #667389; font-size: 12px; }
+.application-timeline-meta i { color: #e7672b; font-size: 15px; margin-right: 4px; }
+
+@media (max-width: 767px) {
+    .startup-detail-hero { align-items: flex-start !important; flex-wrap: wrap; }
+    .startup-detail-actions { margin-left: 0; width: 100%; }
+    .application-timeline-trigger { flex: 1; }
+    .application-timeline-drawer { padding-left: 18px; padding-right: 18px; width: 100%; }
+    .application-timeline-header { margin-left: -18px; margin-right: -18px; padding-left: 18px; padding-right: 18px; }
+}
+
+/* Final compact sizing: keep after the base drawer rules. */
+.application-timeline-drawer {
+    background: #f4f7fb;
+    padding: 0 7px 18px;
+    width: 455px;
+}
+
+.application-timeline-header {
+    margin: 0 -7px;
+    padding: 11px 15px 10px;
+}
+
+.application-timeline-kicker {
+    font-size: 10px;
+    letter-spacing: .07em;
+    margin-bottom: 1px;
+}
+
+.application-timeline-title-line { gap: 8px; }
+.application-timeline-title-line h3,
+.application-timeline-header h3 { font-size: 18px; line-height: 1.2; margin: 0; }
+.application-timeline-title-line p,
+.application-timeline-header p { font-size: 11px; line-height: 1.2; }
+
+.application-timeline-close {
+    font-size: 18px;
+    height: 30px;
+    width: 30px;
+}
+
+.application-timeline-summary {
+    border-radius: 13px;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr) 112px;
+    margin: 14px 14px;
+    padding: 10px 13px;
+}
+
+.application-timeline-current strong {
+    font-size: 12px;
+    line-height: 1.35;
+    margin: 0 0 4px;
+}
+
+.application-timeline-current small { font-size: 11px; }
+.application-timeline-current small i { font-size: 13px; }
+.application-timeline-progress-card { border-radius: 9px; padding: 6px 8px; }
+.application-timeline-progress-card > strong { font-size: 13px; }
+.application-timeline-progress-card > strong span { font-size: 10px; }
+.application-timeline-progress-card > small { font-size: 10px; margin-top: 2px; }
+.application-timeline-progress-track { height: 5px; margin: 4px 0 1px; }
+
+.application-timeline-list { padding: 0 14px; }
+.application-timeline-step {
+    gap: 8px;
+    grid-template-columns: 27px minmax(0, 1fr);
+}
+.application-timeline-step:not(:last-child)::before {
+    height: calc(100% - 27px);
+    left: 13px;
+    top: 29px;
+}
+.application-timeline-marker {
+    border-radius: 8px;
+    font-size: 10px;
+    height: 27px;
+    width: 27px;
+}
+.application-timeline-marker i { font-size: 15px; }
+
+.application-timeline-step-body {
+    border-radius: 9px;
+    margin-bottom: 7px;
+    padding: 8px 11px;
+}
+.application-timeline-step-title h4 { font-size: 13px; line-height: 1.25; }
+.application-timeline-step-title span { font-size: 9px; padding: 3px 8px; }
+.application-timeline-step-body > p {
+    font-size: 11px;
+    line-height: 1.35;
+    margin: 4px 0 6px;
+}
+.application-timeline-meta {
+    gap: 5px 10px;
+    padding-top: 6px;
+}
+.application-timeline-meta span { font-size: 10px; }
+.application-timeline-meta i { font-size: 12px; }
+.application-timeline-step.is-pending .application-timeline-step-body {
+    min-height: 34px;
+    padding: 7px 11px;
+}
+.application-timeline-step.is-pending .application-timeline-step-body > p,
+.application-timeline-step.is-pending .application-timeline-meta { display: none; }
+
+@media (max-width: 575px) {
+    .application-timeline-drawer { max-width: 100vw; padding-left: 6px; padding-right: 6px; width: 100%; }
+    .application-timeline-header { margin-left: -6px; margin-right: -6px; }
+    .application-timeline-summary { grid-template-columns: minmax(0, 1fr) 105px; margin-left: 8px; margin-right: 8px; }
+    .application-timeline-list { padding-left: 8px; padding-right: 8px; }
+}

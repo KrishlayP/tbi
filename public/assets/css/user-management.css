@@ -1,0 +1,64 @@
+.user-management-page {
+    --users-orange: #d85b1b;
+    padding: clamp(.85rem,1.2vw,1.25rem) !important;
+    color: #172033;
+    font-family: "CircularStd","Segoe UI",Arial,sans-serif;
+}
+.user-management-page .page-header {
+    margin: calc(clamp(.85rem,1.2vw,1.25rem) * -1) calc(clamp(.85rem,1.2vw,1.25rem) * -1) 1.25rem;
+    padding: clamp(1.35rem,2vw,2rem) clamp(.9rem,1.3vw,1.35rem);
+    background: linear-gradient(115deg,#fff 48%,#fff3eb 100%);
+}
+.user-management-page .page-title { margin: 0 0 .35rem; color: #172033; font-size: clamp(1.55rem,2vw,2rem); font-weight: 800; }
+.user-management-page .breadcrumb { margin: 0; padding: 0; background: transparent; font-size: .88rem; }
+.user-management-page .breadcrumb a { color: #c84e11; font-weight: 700; }
+.user-add-btn { display: inline-flex; min-height: 2.7rem; align-items: center; gap: .4rem; padding: .55rem 1rem !important; border: 0 !important; border-radius: .7rem !important; background: linear-gradient(135deg,#c66227,#fa925b) !important; color: #fff !important; font-size: .86rem; font-weight: 700; box-shadow: 0 8px 18px rgba(198,98,39,.24); }
+
+.user-table-shell { overflow-x: visible; border: 0; border-radius: 1rem; background: transparent; }
+.user-management-page .dataTables_wrapper { overflow-x: auto; border: 1px solid rgba(255,111,36,.5); border-radius: 1rem; background: #fff; box-shadow: 0 0 0 3px rgba(255,111,36,.06),0 12px 30px rgba(63,42,29,.1); }
+.user-management-page .dataTables_length { float: left; padding: 1rem 0 .75rem 1rem; color: #475467; font-size: .82rem; }
+.user-management-page .dataTables_length label { display: flex; align-items: center; gap: .4rem; margin: 0; }
+.user-management-page .dataTables_length select { width: 4.2rem; height: 2.35rem; padding: .25rem .5rem; border: 1px solid #ddcfc7; border-radius: .5rem; background: #fff; }
+.user-management-page .dt-buttons { float: left; display: inline-flex !important; gap: 1rem; padding: .92rem .9rem .75rem !important; }
+.user-management-page .dt-button { min-width: 4rem !important; padding: .48rem .8rem !important; border: 1px solid #ff6f24 !important; border-radius: .55rem !important; background: #fff !important; color: #c94f12 !important; font-size: .8rem !important; font-weight: 700 !important; box-shadow: none !important; }
+.user-management-page .dt-button:first-child { background: linear-gradient(135deg,#d85b1b,#ff884c) !important; color: #fff !important; box-shadow: 0 6px 13px rgba(216,91,27,.2) !important; }
+.user-management-page .dataTables_filter { float: right; padding: .92rem 1rem .7rem; }
+.user-management-page .dataTables_filter label { position: relative; margin: 0; color: transparent; font-size: 0; }
+.user-management-page .dataTables_filter label::after { position: absolute; top: 50%; right: .75rem; color: #9b7766; content: '\f002'; font-family: FontAwesome; font-size: 1rem; transform: translateY(-50%); }
+.user-management-page .dataTables_filter input { width: clamp(14rem,22vw,21rem); height: 2.4rem; margin: 0 !important; padding: .35rem 2.2rem .35rem .75rem; border: 1px solid #ddcfc7; border-radius: .55rem; font-size: .84rem; }
+.user-management-page .dataTables_filter input:focus { border-color: #ff6f24; box-shadow: 0 0 0 3px rgba(255,111,36,.12); outline: 0; }
+
+.user-management-page table.dataTable { clear: both; min-width: 66rem; margin: 0 !important; }
+.user-management-page table.dataTable thead th { padding: .7rem .65rem !important; border-color: #efd8cb !important; background: #fff2ea !important; color: #4a160d !important; font-size: .68rem !important; font-weight: 650 !important; }
+.user-management-page table.dataTable tbody td { padding: .72rem .65rem !important; border-color: #eee5df !important; background: #fff !important; color: #344054; font-size: .7rem !important; font-weight: 400 !important; vertical-align: middle; }
+.user-management-page table.dataTable tbody tr:hover td { background: #fffaf7 !important; }
+.user-management-page table.dataTable tbody td strong { color: #172033; font-size: .7rem; font-weight: 600; }
+.user-management-page table.dataTable tbody td small,
+.user-management-page table.dataTable tbody td span:not(.user-action-group),
+.user-management-page table.dataTable tbody td a { font-size: .7rem !important; }
+.user-role-pill { display: inline-flex; margin: .12rem; padding: .3rem .55rem; border: 1px solid #ffc39f; border-radius: 999px; background: #fff1e8; color: #c94e0c; font-size: .7rem; font-weight: 600; box-shadow: 0 4px 9px rgba(198,80,18,.1); }
+.user-actions-cell { white-space: nowrap; text-align: center; }
+.user-action-group { display: inline-flex; align-items: center; justify-content: center; gap: .35rem; white-space: nowrap; }
+.user-action-btn { display: inline-grid !important; place-items: center; width: 2.15rem; height: 2.15rem; min-height: 0; margin: 0 .16rem; padding: 0 !important; border-radius: .55rem !important; font-size: 1rem !important; line-height: 1; vertical-align: middle; }
+.user-action-edit { border: 1px solid #ff7b39 !important; background: #fff1e8 !important; color: #c84e11 !important; }
+.user-action-delete { border: 1px solid #efb5b5 !important; background: #fff !important; color: #d92d20 !important; }
+.user-management-page .dataTables_info { padding: 1rem !important; color: #344054; font-size: .8rem; font-weight: 600; }
+.user-management-page .dataTables_paginate { padding: .7rem 1rem .9rem !important; }
+.user-management-page .dataTables_paginate .paginate_button { margin: 0 .15rem !important; padding: .5rem .8rem !important; border: 1px solid #f0ddd2 !important; border-radius: 999px !important; background: #fffaf7 !important; color: #81746d !important; font-weight: 700; }
+.user-management-page .dataTables_paginate .paginate_button.current { border-color: #e96e32 !important; background: linear-gradient(135deg,#d85b1b,#ff884c) !important; color: #fff !important; }
+
+.custom-modal .modal-content { overflow: hidden; border: 0; border-radius: 1rem; box-shadow: 0 20px 55px rgba(23,32,51,.2); }
+.custom-modal .modal-header { border: 0 !important; background: linear-gradient(135deg,#c66227,#fa925b) !important; }
+.custom-modal .modal-title,.custom-modal .modal-header .close { color: #fff !important; }
+.custom-modal .modal-body { padding: 1.35rem; }
+.custom-modal .modal-body label { color: #344054; font-size: .8rem; font-weight: 700; }
+.custom-modal .modal-body .form-control { min-height: 2.7rem; border: 1px solid #d8dde5; border-radius: .6rem; box-shadow: none; }
+.custom-modal .modal-body .form-control:focus { border-color: #ff6f24; box-shadow: 0 0 0 3px rgba(255,111,36,.12); }
+.custom-modal .submit-btn { border: 0 !important; background: linear-gradient(135deg,#c66227,#fa925b) !important; color: #fff !important; box-shadow: 0 8px 18px rgba(198,98,39,.22); }
+
+@media (max-width: 767px) {
+    .user-management-page .page-header .row { gap: .75rem; }
+    .user-management-page .page-header .col-auto,.user-add-btn { width: 100%; justify-content: center; }
+    .user-management-page .dataTables_length,.user-management-page .dt-buttons,.user-management-page .dataTables_filter { float: none; width: 100%; }
+    .user-management-page .dataTables_filter input { width: 100%; }
+}

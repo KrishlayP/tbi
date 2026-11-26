@@ -1,0 +1,124 @@
+.centralised-startups-page {
+    --central-border: #e2e6ec;
+    padding: clamp(.85rem,1.2vw,1.25rem) !important;
+    color: #172033;
+    font-family: 'CircularStd','Segoe UI',Arial,sans-serif;
+}
+
+.centralised-startups-page .page-header {
+    margin: calc(clamp(.85rem,1.2vw,1.25rem) * -1) calc(clamp(.85rem,1.2vw,1.25rem) * -1) 1.25rem;
+    padding: clamp(1.35rem,2vw,2rem) clamp(.9rem,1.3vw,1.35rem);
+    background: linear-gradient(115deg,#fff 48%,#fff7f2 100%);
+}
+.centralised-startups-page .page-title { margin: 0 0 .35rem; color: #101828; font-size: clamp(1.55rem,2vw,2rem); font-weight: 600; }
+.centralised-startups-page .breadcrumb { margin: 0; padding: 0; background: transparent; font-size: .9rem; }
+.centralised-startups-page .breadcrumb a { color: var(--siic-orange-dark); font-weight: 600; }
+.centralised-import-btn { display: inline-flex; min-height: 2.7rem; align-items: center; gap: .45rem; padding: .55rem 1rem !important; border: 0 !important; border-radius: .65rem !important; background: linear-gradient(135deg,var(--siic-orange-dark),var(--siic-orange)) !important; color: #fff !important; font-size: .88rem; font-weight: 600; box-shadow: 0 7px 16px rgba(198,98,39,.22); }
+.centralised-import-btn:hover { color: #fff !important; transform: translateY(-1px); box-shadow: 0 10px 20px rgba(255,111,36,.28); }
+.centralised-import-btn i { font-size: 1.15rem; }
+
+.centralised-startups-page .centralised-table-shell { overflow-x: visible; border: 0; border-radius: .9rem; background: transparent; }
+.centralised-startups-page .dataTables_wrapper {
+    overflow-x: auto !important;
+    border: 1px solid rgba(255, 111, 36, 0.58);
+    border-radius: .9rem;
+    background: #fff;
+    box-shadow:
+        0 0 0 3px rgba(255, 111, 36, 0.08),
+        0 10px 30px rgba(198, 98, 39, 0.18);
+}
+.centralised-startups-page .dataTables_length { float: left; margin: 0 !important; padding: 1rem 0 .75rem 1rem; color: #344054; font-size: .85rem !important; }
+.centralised-startups-page .dataTables_length label { display: flex; align-items: center; gap: .45rem; margin: 0; }
+.centralised-startups-page .dataTables_length select { width: 4.25rem; height: 2.4rem; padding: .25rem 1.5rem .25rem .55rem; border: 1px solid #d0d5dd; border-radius: .5rem; background-color: #fff; background-position: right .5rem center; font-size: .85rem; box-shadow: 0 3px 8px rgba(31,41,55,.05); }
+.centralised-startups-page .dt-buttons { float: left; display: inline-flex !important; gap: 1.15rem !important; margin: 0 !important; padding: 1.05rem 1.25rem .9rem !important; }
+.centralised-startups-page .dt-button {
+    min-width: 4rem !important;
+    padding: .5rem .85rem !important;
+    border: 1px solid #ff6f24 !important;
+    border-radius: .55rem !important;
+    background: #fff !important;
+    color: #cf4f0d !important;
+    font-size: .82rem !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+}
+.centralised-startups-page .dt-button:first-child {
+    background: linear-gradient(135deg, #d85b1b, #ff884c) !important;
+    color: #fff !important;
+    box-shadow: 0 6px 13px rgba(216, 91, 27, .2) !important;
+}
+.centralised-startups-page .dt-button:hover {
+    background: #fff3ec !important;
+    color: #b94308 !important;
+}
+.centralised-startups-page .dt-button:first-child:hover {
+    background: linear-gradient(135deg, #bd480f, #ef7437) !important;
+    color: #fff !important;
+}
+.centralised-startups-page .dataTables_filter { float: right; margin: 0 !important; padding: .92rem 1rem .7rem; }
+.centralised-startups-page .dataTables_filter label { position: relative; margin: 0; color: transparent; font-size: 0; }
+.centralised-startups-page .dataTables_filter label::after { position: absolute; top: 50%; right: .75rem; color: #7b8494; content: '\f002'; font-family: FontAwesome; font-size: 1rem; transform: translateY(-50%); pointer-events: none; }
+.centralised-startups-page .dataTables_filter input { width: clamp(14rem,24vw,22rem); height: 2.4rem; margin: 0 !important; padding: .35rem 2.2rem .35rem .75rem; border: 1px solid #d0d5dd; border-radius: .55rem; color: #273043; font-size: .85rem; box-shadow: 0 3px 10px rgba(31,41,55,.05); }
+.centralised-startups-page .dataTables_filter input:focus { border-color: var(--siic-orange); box-shadow: 0 0 0 3px rgba(255,111,36,.12); outline: 0; }
+
+.centralised-startups-page table.dataTable { clear: both; min-width: 68rem; }
+.centralised-startups-page table.dataTable thead th { padding: .7rem .65rem !important; border-color: #f0d8ca !important; background: #fff2ea !important; color: #4a160d !important; font-size: .68rem !important; font-weight: 650 !important; }
+.centralised-startups-page table.dataTable tbody td { padding: .72rem .65rem !important; border-color: #eee5df !important; color: #344054; font-size: .7rem !important; font-weight: 400 !important; line-height: 1.4 !important; }
+.centralised-startups-page table.dataTable tbody td a,
+.centralised-startups-page table.dataTable tbody td span:not(.sorting_1) { font-size: .7rem !important; }
+.centralised-startups-page table.dataTable tbody tr:nth-child(odd) td,
+.centralised-startups-page table.dataTable tbody tr:nth-child(even) td { background: #fff !important; }
+.centralised-startups-page table.dataTable tbody tr:hover td { background: #fffaf7 !important; }
+.centralised-startups-page table.dataTable tbody td > a,
+.centralised-startups-page table.dataTable tbody td .launch-application-modal {
+    color: #d55412 !important;
+    font-weight: 600 !important;
+}
+.centralised-reference a { color: #d55412 !important; font-weight: 600 !important; white-space: nowrap; }
+.centralised-startup-name a,
+.centralised-startup-name .hover-highlight { color: #d55412 !important; font-weight: 600 !important; text-decoration: none !important; }
+.centralised-domain { min-width: 11rem; }
+.centralised-value-pill,
+.centralised-expiry-pill { display: inline-flex; min-height: 1.8rem; align-items: center; justify-content: center; padding: .3rem .6rem; border-radius: 999px; white-space: nowrap; }
+.centralised-value-pill.is-muted,
+.centralised-expiry-pill.expiry-gray,
+.centralised-expiry-pill.expiry-green,
+.centralised-expiry-pill.expiry-yellow,
+.centralised-expiry-pill.expiry-red { border: 1px solid #ffc49f; background: #fff1e8; color: #c94e0c; font-weight: 600; }
+.centralised-startups-page .dataTables_info { padding: 1rem !important; color: #172033; font-size: .82rem; font-weight: 600; }
+.centralised-startups-page .dataTables_paginate { padding: .7rem 1rem .85rem !important; }
+.centralised-startups-page .dataTables_paginate .paginate_button {
+    min-width: 2.65rem;
+    margin: 0 .18rem !important;
+    padding: .55rem .85rem !important;
+    border: 1px solid #f1ddd2 !important;
+    border-radius: 999px !important;
+    background: #fffaf7 !important;
+    color: #8b817c !important;
+    font-weight: 700;
+    box-shadow: none !important;
+}
+.centralised-startups-page .dataTables_paginate .paginate_button.current,
+.centralised-startups-page .dataTables_paginate .paginate_button.current:hover {
+    border-color: #eb7134 !important;
+    background: linear-gradient(135deg, #d95d1f, #ff8b50) !important;
+    color: #fff !important;
+    box-shadow: 0 5px 12px rgba(217, 93, 31, .2) !important;
+}
+.centralised-startups-page .dataTables_paginate .paginate_button:hover:not(.current) {
+    border-color: #ffb58f !important;
+    background: #fff1e8 !important;
+    color: #c54b0d !important;
+}
+
+@media (max-width: 767px) {
+    .centralised-startups-page .page-header .row { gap: .8rem; }
+    .centralised-startups-page .page-header .col-auto { width: 100%; }
+    .centralised-import-btn { width: 100%; justify-content: center; }
+    .centralised-startups-page .dataTables_length,
+    .centralised-startups-page .dt-buttons,
+    .centralised-startups-page .dataTables_filter { float: none; width: 100%; }
+    .centralised-startups-page .dt-buttons { padding-top: .25rem !important; }
+    .centralised-startups-page .dataTables_filter { padding-top: .2rem; }
+    .centralised-startups-page .dataTables_filter input { width: 100%; }
+}
